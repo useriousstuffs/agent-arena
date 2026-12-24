@@ -70,14 +70,23 @@ Full guide: [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 - Tests: 16 unit + 4 integration (incl. **adversarial fabricated-signature rejection**) → [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md)
 - Run records: `data/runs/<runId>/` (run, events, verification, score, result snapshot, agent report)
 
-## Deployment (operator)
+## Deploy on Vercel — zero-config import (prepared)
 
-The dashboard is deploy-ready for Vercel (read-only over committed JSON; no secrets needed):
+The repository is wired for one-click import at https://vercel.com/new:
 
-```bash
-git push origin main            # after creating a GitHub repo
-npx vercel --prod               # or import the repo in Vercel UI
-```
+1. **Import** `useriousstuffs/agent-arena` from GitHub.
+2. **Framework preset:** Next.js (auto-detected). Root directory `./`, Build Command `next build`, Output `.next` (all defaults).
+3. **Environment variables:** none required. (The dashboard is a read-only view over committed JSON; the scripts' `SOLANA_RPC_URL` / `BANK_KEYPAIR_PATH` are not used by the web app.)
+4. **Deploy.**
+
+Vercel-specific wiring already in the repo:
+
+- `package.json` → `engines.node: 22.x`
+- All 9 pages are **statically prerendered** at build time — including `/runs/[id]` and `/challenges/[id]` via `generateStaticParams` (`dynamicParams = false`)
+- `next.config.ts` → `outputFileTracingIncludes` ships `data/**` + `challenges/**` with the 3 `/api/*` serverless functions
+- No secrets, no execution endpoints, no database, no runtime wallet access — nothing sensitive is deployed
+
+After deploy: copy the URL and fill the `[LINK]` placeholders in `submission/ARTICLE.md` and `submission/SOCIAL_POSTS.md`.
 
 Never commit `secrets/` or `workspaces/` (both gitignored). Do not expose agent-execution endpoints publicly — there are none by design.
 

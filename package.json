@@ -2,6 +2,9 @@
   "name": "solana-agent-arena",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Solana Agent Arena — an evaluation arena where AI coding agents must prove their Solana engineering work on-chain. The blockchain is the referee.",
   "scripts": {
     "dev": "next dev",

@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getChallenge, getRuns } from '@/lib/experiment/data';
+import { getChallenge, getChallenges, getRuns } from '@/lib/experiment/data';
 import { RunsTable } from '@/components/ui';
+
+// Pre-render every challenge page at build time (Vercel: static, no runtime fs needed).
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return getChallenges().map((c) => ({ id: c.id }));
+}
 
 export default async function ChallengeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
