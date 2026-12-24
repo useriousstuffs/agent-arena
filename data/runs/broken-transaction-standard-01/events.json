@@ -1,0 +1,74 @@
+[
+  {
+    "eventId": "evt-001",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:34:49.659Z",
+    "type": "RUN_STARTED",
+    "title": "Run prepared",
+    "description": "challenge=broken-transaction-v1 workflow=standard",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-002",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:34:49.659Z",
+    "type": "CHALLENGE_LOADED",
+    "title": "Challenge loaded: Fix the Broken Transaction",
+    "description": "v1.0.0, limit 600s",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-003",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:34:49.659Z",
+    "type": "WORKSPACE_CREATED",
+    "title": "Workspace created from immutable starter",
+    "description": "templateHash=a09469399324af31… wallet funded 0.05 SOL (tx 59fzhuQzk3ZrbwV8…)",
+    "status": "ok",
+    "evidenceRefs": [
+      "funding:59fzhuQzk3ZrbwV8m3yBmnu2kQXqGiK8j2qpJ4FDNMBSCzzfKz12JUqGw7Z6fiQrjrQBTUb2ZZgmSMYnJirgQp9n"
+    ]
+  },
+  {
+    "eventId": "evt-004",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:51:14.695Z",
+    "type": "TRANSACTION_SUBMITTED",
+    "title": "Transaction referenced by agent: 4jsSmUDPpCYjREgm…",
+    "status": "ok",
+    "evidenceRefs": [
+      "tx:4jsSmUDPpCYjREgmUgtmyhGEXvXFetKkHHx2AD1hqnPvtYzvHX4R4yGQPQduxbQf3byXi3zSm5JVAjQ4dKQWykxM"
+    ]
+  },
+  {
+    "eventId": "evt-005",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:51:14.695Z",
+    "type": "CLAIM_SUBMITTED",
+    "title": "Agent claims success (result.json)",
+    "status": "info",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-006",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:51:14.695Z",
+    "type": "CLAIM_VERIFIED",
+    "title": "Referee verdict: VERIFIED",
+    "description": "score 100/100 — 13/13 core checks verified",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-007",
+    "runId": "broken-transaction-standard-01",
+    "timestamp": "2026-12-24T18:51:14.695Z",
+    "type": "RUN_COMPLETED",
+    "title": "Run verified (VERIFIED)",
+    "description": "status=COMPLETED score=100",
+    "status": "ok",
+    "evidenceRefs": []
+  }
+]

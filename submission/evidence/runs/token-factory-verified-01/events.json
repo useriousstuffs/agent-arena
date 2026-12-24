@@ -1,0 +1,74 @@
+[
+  {
+    "eventId": "evt-001",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:11:45.611Z",
+    "type": "RUN_STARTED",
+    "title": "Run prepared",
+    "description": "challenge=token-factory-v1 workflow=verification-first",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-002",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:11:45.611Z",
+    "type": "CHALLENGE_LOADED",
+    "title": "Challenge loaded: Token Factory",
+    "description": "v1.0.0, limit 900s",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-003",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:11:45.611Z",
+    "type": "WORKSPACE_CREATED",
+    "title": "Workspace created from immutable starter",
+    "description": "templateHash=82235d5e972f3b48… wallet funded 0.05 SOL (tx 3vcyaWVH6fX415u3…)",
+    "status": "ok",
+    "evidenceRefs": [
+      "funding:3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT"
+    ]
+  },
+  {
+    "eventId": "evt-004",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:34:51.144Z",
+    "type": "TRANSACTION_SUBMITTED",
+    "title": "Transaction referenced by agent: 4HwhzqMkDtQi1BXm…",
+    "status": "ok",
+    "evidenceRefs": [
+      "tx:4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24"
+    ]
+  },
+  {
+    "eventId": "evt-005",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:34:51.144Z",
+    "type": "CLAIM_SUBMITTED",
+    "title": "Agent claims success (result.json)",
+    "status": "info",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-006",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:34:51.144Z",
+    "type": "CLAIM_VERIFIED",
+    "title": "Referee verdict: VERIFIED",
+    "description": "score 100/100 — 13/13 core checks verified",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-007",
+    "runId": "token-factory-verified-01",
+    "timestamp": "2026-12-24T18:34:51.144Z",
+    "type": "RUN_COMPLETED",
+    "title": "Run verified (VERIFIED)",
+    "description": "status=COMPLETED score=100",
+    "status": "ok",
+    "evidenceRefs": []
+  }
+]

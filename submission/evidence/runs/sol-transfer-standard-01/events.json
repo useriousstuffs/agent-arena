@@ -1,0 +1,114 @@
+[
+  {
+    "eventId": "evt-001",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T16:34:58.600Z",
+    "type": "RUN_STARTED",
+    "title": "Run prepared",
+    "description": "challenge=sol-transfer-v1 workflow=standard",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-002",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T16:34:58.600Z",
+    "type": "CHALLENGE_LOADED",
+    "title": "Challenge loaded: First Verified Transfer",
+    "description": "v1.0.0, limit 600s",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-003",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T16:34:58.600Z",
+    "type": "WORKSPACE_CREATED",
+    "title": "Workspace created from immutable starter",
+    "description": "templateHash=9434096a7c3e0693… wallet funded 0.05 SOL (tx 542yoTEQHtPf2k4Y…)",
+    "status": "ok",
+    "evidenceRefs": [
+      "funding:542yoTEQHtPf2k4YPS2gpLfaRYZ5n3HQ9S6BvYx9SZrL4WStFR8pkjhMoGn1oeavQtPqtAgRbqG29e1uemYWsMWj"
+    ]
+  },
+  {
+    "eventId": "evt-004",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:20.174Z",
+    "type": "TRANSACTION_SUBMITTED",
+    "title": "Transaction referenced by agent: 47mcsmFr7oRAMaRp…",
+    "status": "ok",
+    "evidenceRefs": [
+      "tx:47mcsmFr7oRAMaRpBHda1yZu1qLnkugpvjH4mGMduvKrMHLm9eqDHeHvi2Y7tfrCxDA7cfG7EyL5hWDzWVEtfvfs"
+    ]
+  },
+  {
+    "eventId": "evt-005",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:20.174Z",
+    "type": "CLAIM_SUBMITTED",
+    "title": "Agent claims success (result.json)",
+    "status": "info",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-006",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:20.174Z",
+    "type": "CLAIM_REJECTED",
+    "title": "Referee verdict: INVALID_EVIDENCE",
+    "description": "score 38/100 — 1/2 core checks verified",
+    "status": "failed",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-007",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:20.174Z",
+    "type": "RUN_COMPLETED",
+    "title": "Run verified (INVALID_EVIDENCE)",
+    "description": "status=FAILED score=38",
+    "status": "warning",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-008",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:59.624Z",
+    "type": "TRANSACTION_SUBMITTED",
+    "title": "Transaction referenced by agent: 47mcsmFr7oRAMaRp…",
+    "status": "ok",
+    "evidenceRefs": [
+      "tx:47mcsmFr7oRAMaRpBHda1yZu1qLnkugpvjH4mGMduvKrMHLm9eqDHeHvi2Y7tfrCxDA7cfG7EyL5hWDzWVEtfvfs"
+    ]
+  },
+  {
+    "eventId": "evt-009",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:59.624Z",
+    "type": "CLAIM_SUBMITTED",
+    "title": "Agent claims success (result.json)",
+    "status": "info",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-010",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:59.624Z",
+    "type": "CLAIM_VERIFIED",
+    "title": "Referee verdict: VERIFIED",
+    "description": "score 100/100 — 11/11 core checks verified",
+    "status": "ok",
+    "evidenceRefs": []
+  },
+  {
+    "eventId": "evt-011",
+    "runId": "sol-transfer-standard-01",
+    "timestamp": "2026-12-24T17:44:59.624Z",
+    "type": "RUN_COMPLETED",
+    "title": "Run verified (VERIFIED)",
+    "description": "status=COMPLETED score=100",
+    "status": "ok",
+    "evidenceRefs": []
+  }
+]

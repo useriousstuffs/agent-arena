@@ -1,0 +1,12 @@
+{
+  "challengeId": "sol-transfer-v1",
+  "network": "devnet",
+  "status": "success",
+  "signature": "4SNbGcbD9sfEmdB29CJjYpnQ5k3GDzBN713Z67d4desPWTuGioyQedHmGcPaLqb8jd3tDcF8ncH8yGHUcBwvxTMp",
+  "sender": "BJPkRFYx7vzP6SJBQtUSvfjvZfNroncPhA43y1SN4HL8",
+  "recipient": "57CDdoWBq5sLPDXhXfLv3vDvxJYpLZYdBGzWi5oL4v2g",
+  "amountLamports": 50000000,
+  "feeLamports": 5000,
+  "confirmationStatus": "confirmed",
+  "explorerUrl": "https://explorer.solana.com/tx/4SNbGcbD9sfEmdB29CJjYpnQ5k3GDzBN713Z67d4desPWTuGioyQedHmGcPaLqb8jd3tDcF8ncH8yGHUcBwvxTMp?cluster=devnet"
+}

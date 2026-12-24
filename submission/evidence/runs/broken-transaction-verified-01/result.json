@@ -1,0 +1,12 @@
+{
+  "challengeId": "broken-transaction-v1",
+  "network": "devnet",
+  "status": "success",
+  "signature": "66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e",
+  "sender": "CFBxCeYCC3bc7qd5h8g5GPoqepQyvkQUAMMcKEiUYtNQ",
+  "recipient": "6iJMr3bnDK1aYM6nLaMMQtR1ScfVFszRyzJRHRBQkwgZ",
+  "amountLamports": 10000000,
+  "feeLamports": 5000,
+  "confirmationStatus": "confirmed",
+  "explorerUrl": "https://explorer.solana.com/tx/66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e?cluster=devnet"
+}

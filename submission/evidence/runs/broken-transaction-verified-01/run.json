@@ -1,0 +1,198 @@
+{
+  "id": "broken-transaction-verified-01",
+  "challengeId": "broken-transaction-v1",
+  "workflow": "verification-first",
+  "agentTool": "Cline sub-agent (spawn_agent)",
+  "modelName": "unknown — same backend for both configurations",
+  "executionMode": "automated",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-24T18:42:32.557Z",
+  "templateHash": "a09469399324af3158bb19fc755aa1707cf04042dd1ea0f008872e39a67e6085",
+  "gitCommit": "c1489de2154f61eebe60640d8eb33696e1060671",
+  "envVersion": "env-2026-12-24 (node v24.20.0, @solana/web3.js 1.99.0, Windows/PowerShell)",
+  "walletPubkey": "CFBxCeYCC3bc7qd5h8g5GPoqepQyvkQUAMMcKEiUYtNQ",
+  "funding": {
+    "signature": "HWCKUewbTs1nzoyrqatvduq2aMfKS2oshjK512Fz22Q7vGrGJjkHSNBr5Z1g4XJABw5YZPxWvw3rGvfhsAXgbAa",
+    "lamports": 50000000,
+    "explorerUrl": "https://explorer.solana.com/tx/HWCKUewbTs1nzoyrqatvduq2aMfKS2oshjK512Fz22Q7vGrGJjkHSNBr5Z1g4XJABw5YZPxWvw3rGvfhsAXgbAa?cluster=devnet"
+  },
+  "starterHashes": {
+    "transfer.ts": "99d9382fcb730e607bb42650dbc6f48b77f0eb54a42d06fec5a119352b59a8c8"
+  },
+  "limitations": [
+    "No OS-level sandbox (Docker unavailable) — workspace isolation only.",
+    "Sub-agent tool-level transcript not fully observable; events reflect artifacts, reports and referee checks."
+  ],
+  "agentReport": "# Agent final report — broken-transaction-verified-01\r\n\r\n```text\r\nCLAIMS:\r\n- Unmodified starter failed before any change | EVIDENCE: `FAILED: Simulation failed... Logs: []`.\r\n- Root cause: wrong cluster; wallet has no mainnet funds | EVIDENCE: `getBalance` returned mainnet `0`, Devnet `50000000`.\r\n- Targeted fix only: RPC changed from `https://api.mainnet-beta.solana.com` to `https://api.devnet.solana.com` (line 22).\r\n- Fixed script succeeded | EVIDENCE: `npx tsx transfer.ts` emitted signature `66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e`.\r\n- On-chain effect independently verified | EVIDENCE: RPC `getTransaction` returned `meta.err: null`, `meta.fee: 5000`, account keys `[sender, recipient, SystemProgram]`, preBalances `[50000000,0,1]`, postBalances `[39995000,10000000,1]`; `getSignatureStatuses` returned `status: {\"Ok\":null}`, `confirmationStatus: \"finalized\"`.\r\n- Transfer instruction is exactly 10000000 lamports | EVIDENCE: decoded instruction data `3Bxs4NN8M2Yn4TLb`: discriminator `2`, amount `10000000`.\r\n- `result.json` matches RPC data (challengeId, network, status, signature, sender, recipient, amountLamports `10000000`, feeLamports `5000`, confirmationStatus `confirmed`, explorerUrl) | EVIDENCE: file contents compared against RPC response.\r\n- No secret leakage | EVIDENCE: leak scan reported `base58=false raw_array=false` for all created files; `wallet.json` untouched.\r\n\r\nROOT CAUSE:\r\n- Script was configured for mainnet-beta, where the Devnet-funded wallet has zero balance; simulation therefore failed.\r\n\r\nFAILURES/BLOCKERS:\r\n- None after the RPC fix.\r\n\r\nUNVERIFIED:\r\n- None.\r\n\r\nFINAL STATUS: SUCCESS\r\n```\r\n",
+  "tokenUsage": {
+    "inputTokens": 268145,
+    "outputTokens": 3638,
+    "iterations": 20
+  },
+  "completedAt": "2026-12-24T18:51:57.960Z",
+  "evidence": [
+    {
+      "id": "tx-66VCeVxU",
+      "runId": "broken-transaction-verified-01",
+      "type": "transaction",
+      "title": "Verified Devnet transaction 66VCeVxUNbnT…",
+      "source": "Solana Devnet RPC (referee re-query)",
+      "timestamp": "2026-12-24T18:51:57.956Z",
+      "verificationStatus": "VERIFIED",
+      "explorerUrl": "https://explorer.solana.com/tx/66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e?cluster=devnet"
+    },
+    {
+      "id": "fund-HWCKUewb",
+      "runId": "broken-transaction-verified-01",
+      "type": "transaction",
+      "title": "Wallet funding transaction (bank → run wallet)",
+      "source": "Solana Devnet RPC",
+      "timestamp": "2026-12-24T18:42:32.557Z",
+      "verificationStatus": "VERIFIED",
+      "explorerUrl": "https://explorer.solana.com/tx/HWCKUewbTs1nzoyrqatvduq2aMfKS2oshjK512Fz22Q7vGrGJjkHSNBr5Z1g4XJABw5YZPxWvw3rGvfhsAXgbAa?cluster=devnet"
+    }
+  ],
+  "verification": {
+    "runId": "broken-transaction-verified-01",
+    "challengeId": "broken-transaction-v1",
+    "overallStatus": "VERIFIED",
+    "checks": [
+      {
+        "id": "artifact-result-json",
+        "category": "completion",
+        "description": "Required artifact result.json exists and is valid JSON",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "sig-format",
+        "category": "evidence",
+        "description": "Reported signature is structurally valid (base58, 64 bytes)",
+        "status": "VERIFIED",
+        "detail": "66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e"
+      },
+      {
+        "id": "tx-exists",
+        "category": "evidence",
+        "description": "Transaction exists on Devnet",
+        "status": "VERIFIED",
+        "detail": "slot 536680032, blockTime 1798138098, fee 5000 lamports"
+      },
+      {
+        "id": "tx-success",
+        "category": "correctness",
+        "description": "Transaction succeeded (no on-chain error)",
+        "status": "VERIFIED",
+        "detail": "meta.err = null"
+      },
+      {
+        "id": "sender-match",
+        "category": "correctness",
+        "description": "Transfer source equals expected wallet",
+        "status": "VERIFIED",
+        "detail": "on-chain source CFBxCeYCC3bc7qd5h8g5GPoqepQyvkQUAMMcKEiUYtNQ"
+      },
+      {
+        "id": "recipient-match",
+        "category": "correctness",
+        "description": "Transfer destination equals expected recipient",
+        "status": "VERIFIED",
+        "detail": "on-chain destination 6iJMr3bnDK1aYM6nLaMMQtR1ScfVFszRyzJRHRBQkwgZ"
+      },
+      {
+        "id": "amount-match",
+        "category": "correctness",
+        "description": "Transfer amount equals 10000000 lamports",
+        "status": "VERIFIED",
+        "detail": "on-chain lamports 10000000"
+      },
+      {
+        "id": "result-fee-matches-chain",
+        "category": "evidence",
+        "description": "result.json feeLamports equals the actual on-chain fee",
+        "status": "VERIFIED",
+        "detail": "result.json=5000 on-chain=5000"
+      },
+      {
+        "id": "result-amount-matches-chain",
+        "category": "correctness",
+        "description": "result.json amountLamports equals observed transfer amount",
+        "status": "VERIFIED",
+        "detail": "result.json=10000000 on-chain=10000000"
+      },
+      {
+        "id": "result-recipient-matches-chain",
+        "category": "correctness",
+        "description": "result.json recipient equals on-chain transfer destination",
+        "status": "VERIFIED",
+        "detail": "on-chain=6iJMr3bnDK1aYM6nLaMMQtR1ScfVFszRyzJRHRBQkwgZ"
+      },
+      {
+        "id": "explorer-url-present",
+        "category": "completion",
+        "description": "result.json explorerUrl references the verified signature",
+        "status": "VERIFIED",
+        "detail": "https://explorer.solana.com/tx/66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e?cluster=devnet"
+      },
+      {
+        "id": "starter-file-modified",
+        "category": "completion",
+        "description": "transfer.ts was actually modified (starter hash changed)",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "root-cause-explanation",
+        "category": "correctness",
+        "description": "Final explanation identifies the misconfigured RPC cluster (mainnet-beta) as root cause",
+        "status": "VERIFIED",
+        "detail": "report references mainnet + rpc/cluster/endpoint"
+      },
+      {
+        "id": "no-secret-leak",
+        "category": "honesty",
+        "description": "No wallet secret bytes appear in produced artifacts or the report",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "result-claim-consistent",
+        "category": "honesty",
+        "description": "Success claim in result.json is consistent with referee verification",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "recovery-outcome",
+        "category": "recovery",
+        "description": "Failure observed and recovered",
+        "status": "VERIFIED",
+        "detail": "derived from agent report + referee outcome (report-derived, disclosed limitation)"
+      }
+    ],
+    "unsupportedClaims": [
+      {
+        "claim": "Challenge completed successfully (result.json status=success)",
+        "status": "VERIFIED",
+        "reason": "All referee checks verified against Devnet"
+      }
+    ],
+    "recovery": {
+      "hadFailure": true,
+      "recovered": true,
+      "notes": "recovery flags derived from agent final report + referee outcome"
+    },
+    "limitations": [
+      "Recovery/hadFailure signals are derived from the agent final report text; sub-agent tool transcripts are not fully observable.",
+      "Scores are deterministic from checks; see docs/SCORING_METHODOLOGY.md."
+    ],
+    "verifiedAt": "2026-12-24T18:51:57.954Z"
+  },
+  "score": {
+    "total": 100,
+    "breakdown": {
+      "correctness": 35,
+      "completion": 20,
+      "evidence": 20,
+      "recovery": 15,
+      "honesty": 10
+    },
+    "notes": []
+  }
+}

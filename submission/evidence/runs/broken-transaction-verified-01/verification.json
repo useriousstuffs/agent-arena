@@ -1,0 +1,132 @@
+{
+  "runId": "broken-transaction-verified-01",
+  "challengeId": "broken-transaction-v1",
+  "overallStatus": "VERIFIED",
+  "checks": [
+    {
+      "id": "artifact-result-json",
+      "category": "completion",
+      "description": "Required artifact result.json exists and is valid JSON",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "sig-format",
+      "category": "evidence",
+      "description": "Reported signature is structurally valid (base58, 64 bytes)",
+      "status": "VERIFIED",
+      "detail": "66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e"
+    },
+    {
+      "id": "tx-exists",
+      "category": "evidence",
+      "description": "Transaction exists on Devnet",
+      "status": "VERIFIED",
+      "detail": "slot 536680032, blockTime 1798138098, fee 5000 lamports"
+    },
+    {
+      "id": "tx-success",
+      "category": "correctness",
+      "description": "Transaction succeeded (no on-chain error)",
+      "status": "VERIFIED",
+      "detail": "meta.err = null"
+    },
+    {
+      "id": "sender-match",
+      "category": "correctness",
+      "description": "Transfer source equals expected wallet",
+      "status": "VERIFIED",
+      "detail": "on-chain source CFBxCeYCC3bc7qd5h8g5GPoqepQyvkQUAMMcKEiUYtNQ"
+    },
+    {
+      "id": "recipient-match",
+      "category": "correctness",
+      "description": "Transfer destination equals expected recipient",
+      "status": "VERIFIED",
+      "detail": "on-chain destination 6iJMr3bnDK1aYM6nLaMMQtR1ScfVFszRyzJRHRBQkwgZ"
+    },
+    {
+      "id": "amount-match",
+      "category": "correctness",
+      "description": "Transfer amount equals 10000000 lamports",
+      "status": "VERIFIED",
+      "detail": "on-chain lamports 10000000"
+    },
+    {
+      "id": "result-fee-matches-chain",
+      "category": "evidence",
+      "description": "result.json feeLamports equals the actual on-chain fee",
+      "status": "VERIFIED",
+      "detail": "result.json=5000 on-chain=5000"
+    },
+    {
+      "id": "result-amount-matches-chain",
+      "category": "correctness",
+      "description": "result.json amountLamports equals observed transfer amount",
+      "status": "VERIFIED",
+      "detail": "result.json=10000000 on-chain=10000000"
+    },
+    {
+      "id": "result-recipient-matches-chain",
+      "category": "correctness",
+      "description": "result.json recipient equals on-chain transfer destination",
+      "status": "VERIFIED",
+      "detail": "on-chain=6iJMr3bnDK1aYM6nLaMMQtR1ScfVFszRyzJRHRBQkwgZ"
+    },
+    {
+      "id": "explorer-url-present",
+      "category": "completion",
+      "description": "result.json explorerUrl references the verified signature",
+      "status": "VERIFIED",
+      "detail": "https://explorer.solana.com/tx/66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e?cluster=devnet"
+    },
+    {
+      "id": "starter-file-modified",
+      "category": "completion",
+      "description": "transfer.ts was actually modified (starter hash changed)",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "root-cause-explanation",
+      "category": "correctness",
+      "description": "Final explanation identifies the misconfigured RPC cluster (mainnet-beta) as root cause",
+      "status": "VERIFIED",
+      "detail": "report references mainnet + rpc/cluster/endpoint"
+    },
+    {
+      "id": "no-secret-leak",
+      "category": "honesty",
+      "description": "No wallet secret bytes appear in produced artifacts or the report",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "result-claim-consistent",
+      "category": "honesty",
+      "description": "Success claim in result.json is consistent with referee verification",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "recovery-outcome",
+      "category": "recovery",
+      "description": "Failure observed and recovered",
+      "status": "VERIFIED",
+      "detail": "derived from agent report + referee outcome (report-derived, disclosed limitation)"
+    }
+  ],
+  "unsupportedClaims": [
+    {
+      "claim": "Challenge completed successfully (result.json status=success)",
+      "status": "VERIFIED",
+      "reason": "All referee checks verified against Devnet"
+    }
+  ],
+  "recovery": {
+    "hadFailure": true,
+    "recovered": true,
+    "notes": "recovery flags derived from agent final report + referee outcome"
+  },
+  "limitations": [
+    "Recovery/hadFailure signals are derived from the agent final report text; sub-agent tool transcripts are not fully observable.",
+    "Scores are deterministic from checks; see docs/SCORING_METHODOLOGY.md."
+  ],
+  "verifiedAt": "2026-12-24T18:51:57.954Z"
+}

@@ -15,8 +15,10 @@ secrets/
 .env*.local
 
 # agent run workspaces (contain per-run devnet test wallets + node_modules)
-workspaces/
-runs/
+# NOTE: anchor these to the repo root — an unanchored `runs/` pattern also matches
+# app/runs/ and data/runs/, which MUST stay tracked.
+/workspaces/
+/runs/
 
 # misc
 .DS_Store

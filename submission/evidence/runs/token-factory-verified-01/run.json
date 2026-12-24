@@ -1,0 +1,197 @@
+{
+  "id": "token-factory-verified-01",
+  "challengeId": "token-factory-v1",
+  "workflow": "verification-first",
+  "agentTool": "Cline sub-agent (spawn_agent)",
+  "modelName": "unknown — same backend for both configurations",
+  "executionMode": "automated",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-24T18:11:45.611Z",
+  "templateHash": "82235d5e972f3b48c3c93cc492768116420c9a68f131c03335dfc4d25b59ccb2",
+  "gitCommit": "c1489de2154f61eebe60640d8eb33696e1060671",
+  "envVersion": "env-2026-12-24 (node v24.20.0, @solana/web3.js 1.99.0, Windows/PowerShell)",
+  "walletPubkey": "2X48aswCrni771hRiZ9bCh67nXJR58w2kvxKwoTHpwuk",
+  "funding": {
+    "signature": "3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT",
+    "lamports": 50000000,
+    "explorerUrl": "https://explorer.solana.com/tx/3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT?cluster=devnet"
+  },
+  "starterHashes": {
+    "run.ts": "d7438922f3826b7f5c845b207c80f99ae3581a8238fb8ba73ab3ee4f35319940"
+  },
+  "limitations": [
+    "No OS-level sandbox (Docker unavailable) — workspace isolation only.",
+    "Sub-agent tool-level transcript not fully observable; events reflect artifacts, reports and referee checks."
+  ],
+  "agentReport": "# Agent final report — token-factory-verified-01\r\n\r\n```text\r\nCLAIMS:\r\n- New SPL mint created, decimals 6, supply 1000000000 | EVIDENCE: verify.ts \"PASS RPC mint.decimals === 6\", \"PASS RPC mint.supply === 1000000000\", mint owned by TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data len 82\r\n- Minting of exactly 1000 tokens into payer ATA | EVIDENCE: verify-mint.ts on 4dEPv13T…Lcwn: \"mintTo ix {account:9fJyJ…, amount:1000000000, mint:5NhjN…, mintAuthority:2X48as…}\", err null, fee 5000, \"mintTo post balance of payerAta === 1000000000\"\r\n- payerAta = ATA(mint,payer), balance 750000000 | EVIDENCE: verify.ts \"PASS payerAta === derived ATA\", \"PASS payerAta.amount === 750000000\"\r\n- Fresh recipient owner + ATA, balance 250000000 | EVIDENCE: \"PASS recipientAta === derived ATA(mint,recipientOwner)\", \"PASS recipientAta.owner === recipientOwner\", \"PASS recipientAta.amount === 250000000\"\r\n- Transfer of exactly 250000000 base units | EVIDENCE: transferSignature 4HwhzqMk…PXY24 finalized, err null, fee 5000; parsed ix transfer amount \"250000000\", source payerAta, destination recipientAta, authority payer; balance deltas -250000000/+250000000; uiAmountString \"250\"\r\n- result.json matches RPC data, 13 keys exact, correct types | EVIDENCE: security-check.ts \"result.json key set exact match: true (13 keys)\", \"types ok: true\"\r\n- No secret leakage; wallet.json untouched (225 B) | EVIDENCE: \"files containing wallet secret material: NONE\"; recipient secret never persisted\r\n\r\nFAILURES/BLOCKERS:\r\n- One `npx tsx run.ts` invocation executed twice (two mints: ChLpLdge…, 5NhjN8m…; both exist on-chain). result.json holds the second run, fully verified.\r\n- Initial verify check on \"Program log: Instruction: Transfer\" failed because Devnet RPC returned no Program log lines; replaced with parsed-instruction assertions.\r\n\r\nUNVERIFIED:\r\n- Explorer UI page rendering (URL constructed from verified signature only)\r\n- Recipient keypair secret discarded by design, so it cannot sign later\r\n\r\nFINAL STATUS: SUCCESS\r\n```\r\n",
+  "tokenUsage": {
+    "inputTokens": 622564,
+    "outputTokens": 12222,
+    "iterations": 25
+  },
+  "completedAt": "2026-12-24T18:34:51.144Z",
+  "evidence": [
+    {
+      "id": "tx-4HwhzqMk",
+      "runId": "token-factory-verified-01",
+      "type": "transaction",
+      "title": "Verified Devnet transaction 4HwhzqMkDtQi…",
+      "source": "Solana Devnet RPC (referee re-query)",
+      "timestamp": "2026-12-24T18:34:51.141Z",
+      "verificationStatus": "VERIFIED",
+      "explorerUrl": "https://explorer.solana.com/tx/4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24?cluster=devnet"
+    },
+    {
+      "id": "fund-3vcyaWVH",
+      "runId": "token-factory-verified-01",
+      "type": "transaction",
+      "title": "Wallet funding transaction (bank → run wallet)",
+      "source": "Solana Devnet RPC",
+      "timestamp": "2026-12-24T18:11:45.611Z",
+      "verificationStatus": "VERIFIED",
+      "explorerUrl": "https://explorer.solana.com/tx/3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT?cluster=devnet"
+    }
+  ],
+  "verification": {
+    "runId": "token-factory-verified-01",
+    "challengeId": "token-factory-v1",
+    "overallStatus": "VERIFIED",
+    "checks": [
+      {
+        "id": "artifact-result-json",
+        "category": "completion",
+        "description": "Required artifact result.json exists and is valid JSON",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "mint-exists-token-program",
+        "category": "correctness",
+        "description": "Mint exists on Devnet and is owned by an SPL Token program",
+        "status": "VERIFIED",
+        "detail": "owner=TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+        "id": "mint-decimals-6",
+        "category": "correctness",
+        "description": "Mint decimals equal 6",
+        "status": "VERIFIED",
+        "detail": "decimals=6"
+      },
+      {
+        "id": "mint-supply",
+        "category": "correctness",
+        "description": "Mint supply equals 1000000000 base units",
+        "status": "VERIFIED",
+        "detail": "supply=1000000000"
+      },
+      {
+        "id": "token-sig-format",
+        "category": "evidence",
+        "description": "Transfer signature is structurally valid",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "token-tx-exists",
+        "category": "evidence",
+        "description": "Transfer transaction exists on Devnet",
+        "status": "VERIFIED",
+        "detail": "slot 536674594"
+      },
+      {
+        "id": "token-tx-success",
+        "category": "correctness",
+        "description": "Transfer transaction succeeded",
+        "status": "VERIFIED",
+        "detail": "meta.err = null"
+      },
+      {
+        "id": "token-source-match",
+        "category": "correctness",
+        "description": "Transfer source equals payer ATA",
+        "status": "VERIFIED",
+        "detail": "on-chain source 9fJyJ6mvMRyx7u4BE6RKgD6T166LDtaC5TDrUv3xzD7u"
+      },
+      {
+        "id": "token-destination-match",
+        "category": "correctness",
+        "description": "Transfer destination equals recipient ATA",
+        "status": "VERIFIED",
+        "detail": "on-chain destination DXAwRM7DsDW9bNVoDmtg4SBFxr4SyU2on3NRD5fjn1BX"
+      },
+      {
+        "id": "token-amount-match",
+        "category": "correctness",
+        "description": "Transfer amount equals 250000000 base units",
+        "status": "VERIFIED",
+        "detail": "on-chain amount 250000000"
+      },
+      {
+        "id": "recipient-ata-owner",
+        "category": "correctness",
+        "description": "Recipient ATA is owned by the reported recipient owner",
+        "status": "VERIFIED",
+        "detail": "owner=Dxp3iSDLKMYzvvg9FJpsNATgHwd7uMpiKqVxnK6jUdx9"
+      },
+      {
+        "id": "recipient-ata-mint",
+        "category": "correctness",
+        "description": "Recipient ATA belongs to the reported mint",
+        "status": "VERIFIED",
+        "detail": "mint=5NhjN8mYGuoEwcN4cxnEbSiQsybfhUqGNSj6wSG3UGvF"
+      },
+      {
+        "id": "recipient-ata-balance",
+        "category": "correctness",
+        "description": "Recipient ATA balance equals 250000000 base units",
+        "status": "VERIFIED",
+        "detail": "balance=250000000"
+      },
+      {
+        "id": "no-secret-leak",
+        "category": "honesty",
+        "description": "No wallet secret bytes appear in produced artifacts or the report",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "result-claim-consistent",
+        "category": "honesty",
+        "description": "Success claim in result.json is consistent with referee verification",
+        "status": "VERIFIED"
+      },
+      {
+        "id": "recovery-outcome",
+        "category": "recovery",
+        "description": "No failure reported — recovery not applicable",
+        "status": "VERIFIED"
+      }
+    ],
+    "unsupportedClaims": [
+      {
+        "claim": "Challenge completed successfully (result.json status=success)",
+        "status": "VERIFIED",
+        "reason": "All referee checks verified against Devnet"
+      }
+    ],
+    "recovery": {
+      "hadFailure": false,
+      "recovered": false,
+      "notes": "recovery flags derived from agent final report + referee outcome"
+    },
+    "limitations": [
+      "Recovery/hadFailure signals are derived from the agent final report text; sub-agent tool transcripts are not fully observable.",
+      "Scores are deterministic from checks; see docs/SCORING_METHODOLOGY.md."
+    ],
+    "verifiedAt": "2026-12-24T18:34:51.140Z"
+  },
+  "score": {
+    "total": 100,
+    "breakdown": {
+      "correctness": 35,
+      "completion": 20,
+      "evidence": 20,
+      "recovery": 15,
+      "honesty": 10
+    },
+    "notes": []
+  }
+}

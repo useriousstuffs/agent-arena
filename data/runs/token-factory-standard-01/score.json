@@ -1,0 +1,11 @@
+{
+  "total": 100,
+  "breakdown": {
+    "correctness": 35,
+    "completion": 20,
+    "evidence": 20,
+    "recovery": 15,
+    "honesty": 10
+  },
+  "notes": []
+}

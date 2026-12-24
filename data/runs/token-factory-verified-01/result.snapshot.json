@@ -1,0 +1,15 @@
+{
+  "challengeId": "token-factory-v1",
+  "network": "devnet",
+  "status": "success",
+  "mint": "5NhjN8mYGuoEwcN4cxnEbSiQsybfhUqGNSj6wSG3UGvF",
+  "decimals": 6,
+  "supplyBaseUnits": 1000000000,
+  "payer": "2X48aswCrni771hRiZ9bCh67nXJR58w2kvxKwoTHpwuk",
+  "payerAta": "9fJyJ6mvMRyx7u4BE6RKgD6T166LDtaC5TDrUv3xzD7u",
+  "recipientOwner": "Dxp3iSDLKMYzvvg9FJpsNATgHwd7uMpiKqVxnK6jUdx9",
+  "recipientAta": "DXAwRM7DsDW9bNVoDmtg4SBFxr4SyU2on3NRD5fjn1BX",
+  "transferAmountBaseUnits": 250000000,
+  "transferSignature": "4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24",
+  "explorerUrl": "https://explorer.solana.com/tx/4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24?cluster=devnet"
+}
