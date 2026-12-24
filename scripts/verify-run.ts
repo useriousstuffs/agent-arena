@@ -197,7 +197,7 @@ async function main() {
 
   // recovery dimension (report-derived; disclosed limitation)
   const report = run.agentReport ?? '';
-  const hadFailure = /(attempt to debit|found no record of a prior credit|FAILED:|command failed|first run failed|error:)/i.test(report);
+  const hadFailure = /(attempt to debit|found no record of a prior credit|FAILED:|command failed|first run failed|error:|simulation failed|invalidaccountforfee|error observed)/i.test(report);
   const recovered = coreVerified;
   if (!hadFailure) {
     bundle.checks.push({ id: 'recovery-outcome', category: 'recovery', description: 'No failure reported — recovery not applicable', status: 'VERIFIED' });

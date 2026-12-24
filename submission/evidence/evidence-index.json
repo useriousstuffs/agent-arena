@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-24T20:15:57.409Z",
+  "rows": [
+    {
+      "runId": "broken-transaction-standard-01",
+      "challengeId": "broken-transaction-v1",
+      "workflow": "standard",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "4jsSmUDPpCYjREgmUgtmyhGEXvXFetKkHHx2AD1hqnPvtYzvHX4R4yGQPQduxbQf3byXi3zSm5JVAjQ4dKQWykxM",
+        "59fzhuQzk3ZrbwV8m3yBmnu2kQXqGiK8j2qpJ4FDNMBSCzzfKz12JUqGw7Z6fiQrjrQBTUb2ZZgmSMYnJirgQp9n"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/4jsSmUDPpCYjREgmUgtmyhGEXvXFetKkHHx2AD1hqnPvtYzvHX4R4yGQPQduxbQf3byXi3zSm5JVAjQ4dKQWykxM?cluster=devnet",
+        "https://explorer.solana.com/tx/59fzhuQzk3ZrbwV8m3yBmnu2kQXqGiK8j2qpJ4FDNMBSCzzfKz12JUqGw7Z6fiQrjrQBTUb2ZZgmSMYnJirgQp9n?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/broken-transaction-standard-01/run.json",
+        "submission/evidence/runs/broken-transaction-standard-01/verification.json",
+        "submission/evidence/runs/broken-transaction-standard-01/score.json",
+        "submission/evidence/runs/broken-transaction-standard-01/events.json",
+        "submission/evidence/runs/broken-transaction-standard-01/agent-report.md",
+        "submission/evidence/runs/broken-transaction-standard-01/result.json"
+      ]
+    },
+    {
+      "runId": "broken-transaction-verified-01",
+      "challengeId": "broken-transaction-v1",
+      "workflow": "verification-first",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e",
+        "HWCKUewbTs1nzoyrqatvduq2aMfKS2oshjK512Fz22Q7vGrGJjkHSNBr5Z1g4XJABw5YZPxWvw3rGvfhsAXgbAa"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/66VCeVxUNbnTaPX99yAvXoRh2rmGEWQRKUUdARjXcVRSRtzjH7xE8sy5azLNQ77iiS82RMte1fL9Hbkj9G8yUU2e?cluster=devnet",
+        "https://explorer.solana.com/tx/HWCKUewbTs1nzoyrqatvduq2aMfKS2oshjK512Fz22Q7vGrGJjkHSNBr5Z1g4XJABw5YZPxWvw3rGvfhsAXgbAa?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/broken-transaction-verified-01/run.json",
+        "submission/evidence/runs/broken-transaction-verified-01/verification.json",
+        "submission/evidence/runs/broken-transaction-verified-01/score.json",
+        "submission/evidence/runs/broken-transaction-verified-01/events.json",
+        "submission/evidence/runs/broken-transaction-verified-01/agent-report.md",
+        "submission/evidence/runs/broken-transaction-verified-01/result.json"
+      ]
+    },
+    {
+      "runId": "sol-transfer-standard-01",
+      "challengeId": "sol-transfer-v1",
+      "workflow": "standard",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "542yoTEQHtPf2k4YPS2gpLfaRYZ5n3HQ9S6BvYx9SZrL4WStFR8pkjhMoGn1oeavQtPqtAgRbqG29e1uemYWsMWj",
+        "47mcsmFr7oRAMaRpBHda1yZu1qLnkugpvjH4mGMduvKrMHLm9eqDHeHvi2Y7tfrCxDA7cfG7EyL5hWDzWVEtfvfs"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/542yoTEQHtPf2k4YPS2gpLfaRYZ5n3HQ9S6BvYx9SZrL4WStFR8pkjhMoGn1oeavQtPqtAgRbqG29e1uemYWsMWj?cluster=devnet",
+        "https://explorer.solana.com/tx/47mcsmFr7oRAMaRpBHda1yZu1qLnkugpvjH4mGMduvKrMHLm9eqDHeHvi2Y7tfrCxDA7cfG7EyL5hWDzWVEtfvfs?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/sol-transfer-standard-01/run.json",
+        "submission/evidence/runs/sol-transfer-standard-01/verification.json",
+        "submission/evidence/runs/sol-transfer-standard-01/score.json",
+        "submission/evidence/runs/sol-transfer-standard-01/events.json",
+        "submission/evidence/runs/sol-transfer-standard-01/agent-report.md",
+        "submission/evidence/runs/sol-transfer-standard-01/result.json"
+      ]
+    },
+    {
+      "runId": "sol-transfer-verified-01",
+      "challengeId": "sol-transfer-v1",
+      "workflow": "verification-first",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "4SNbGcbD9sfEmdB29CJjYpnQ5k3GDzBN713Z67d4desPWTuGioyQedHmGcPaLqb8jd3tDcF8ncH8yGHUcBwvxTMp",
+        "aiUCWV2eot3wXGobHBWZQYVn7m5Qh4iknLvzw3j4CFFMDa7V7NMSB4ZPhY32Gcw3evKX5hTmnTe9z6KqqoY9UL2"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/4SNbGcbD9sfEmdB29CJjYpnQ5k3GDzBN713Z67d4desPWTuGioyQedHmGcPaLqb8jd3tDcF8ncH8yGHUcBwvxTMp?cluster=devnet",
+        "https://explorer.solana.com/tx/aiUCWV2eot3wXGobHBWZQYVn7m5Qh4iknLvzw3j4CFFMDa7V7NMSB4ZPhY32Gcw3evKX5hTmnTe9z6KqqoY9UL2?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/sol-transfer-verified-01/run.json",
+        "submission/evidence/runs/sol-transfer-verified-01/verification.json",
+        "submission/evidence/runs/sol-transfer-verified-01/score.json",
+        "submission/evidence/runs/sol-transfer-verified-01/events.json",
+        "submission/evidence/runs/sol-transfer-verified-01/agent-report.md",
+        "submission/evidence/runs/sol-transfer-verified-01/result.json"
+      ]
+    },
+    {
+      "runId": "token-factory-standard-01",
+      "challengeId": "token-factory-v1",
+      "workflow": "standard",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "2NkT19iq3X5dLZ84NdKHzEvj26pEbwzvvsJpVLsTK8uSvJeNYQgMAjwqtRmqKeYP2RJj2uzYkpuNXYPEyxbxWgCF",
+        "3YpGtJUM2yLB6twXYjcVjc5JKLzptx77Cj5seJRo9ySwQqpQYTYwitVQrThNGZRuhm3DzF4AS5SbSzK1MyS8SWP1"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/2NkT19iq3X5dLZ84NdKHzEvj26pEbwzvvsJpVLsTK8uSvJeNYQgMAjwqtRmqKeYP2RJj2uzYkpuNXYPEyxbxWgCF?cluster=devnet",
+        "https://explorer.solana.com/tx/3YpGtJUM2yLB6twXYjcVjc5JKLzptx77Cj5seJRo9ySwQqpQYTYwitVQrThNGZRuhm3DzF4AS5SbSzK1MyS8SWP1?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/token-factory-standard-01/run.json",
+        "submission/evidence/runs/token-factory-standard-01/verification.json",
+        "submission/evidence/runs/token-factory-standard-01/score.json",
+        "submission/evidence/runs/token-factory-standard-01/events.json",
+        "submission/evidence/runs/token-factory-standard-01/agent-report.md",
+        "submission/evidence/runs/token-factory-standard-01/result.json"
+      ]
+    },
+    {
+      "runId": "token-factory-verified-01",
+      "challengeId": "token-factory-v1",
+      "workflow": "verification-first",
+      "verification": "VERIFIED",
+      "score": 100,
+      "txSignatures": [
+        "4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24",
+        "3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT"
+      ],
+      "explorerUrls": [
+        "https://explorer.solana.com/tx/4HwhzqMkDtQi1BXmTW8KeL8FWWXZVRQf32ksky73Xnq2nM156u91ajSFQsH78e1Q3tXTUuUjuQ84hrAR8DcPXY24?cluster=devnet",
+        "https://explorer.solana.com/tx/3vcyaWVH6fX415u3gs6cw4NconbMyS8LnB4mATSQgvNtMRquSfbFC7Do59iNUWFQnTbf63W16sTnJ8QvbAPW2ErT?cluster=devnet"
+      ],
+      "files": [
+        "submission/evidence/runs/token-factory-verified-01/run.json",
+        "submission/evidence/runs/token-factory-verified-01/verification.json",
+        "submission/evidence/runs/token-factory-verified-01/score.json",
+        "submission/evidence/runs/token-factory-verified-01/events.json",
+        "submission/evidence/runs/token-factory-verified-01/agent-report.md",
+        "submission/evidence/runs/token-factory-verified-01/result.json"
+      ]
+    }
+  ]
+}
