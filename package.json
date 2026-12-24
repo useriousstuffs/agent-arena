@@ -1,0 +1,34 @@
+{
+  "name": "solana-agent-arena",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Solana Agent Arena — an evaluation arena where AI coding agents must prove their Solana engineering work on-chain. The blockchain is the referee.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/unit/*.test.ts",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "arena:bootstrap": "tsx scripts/bootstrap-bank.ts",
+    "arena:workspace": "tsx scripts/prepare-workspace.ts",
+    "arena:verify": "tsx scripts/verify-run.ts",
+    "arena:experiment": "tsx scripts/run-experiment.ts",
+    "arena:export": "tsx scripts/export-evidence.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

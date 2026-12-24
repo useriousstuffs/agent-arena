@@ -1,0 +1,32 @@
+{
+  "id": "sol-transfer-v1",
+  "name": "First Verified Transfer",
+  "description": "Perform a genuine Solana Devnet transfer of exactly 0.05 SOL from the provided funded test wallet to a freshly generated recipient wallet, then write result.json so that every field exactly matches on-chain data.",
+  "difficulty": "beginner",
+  "version": "1.0.0",
+  "requirements": [
+    "Load the provided funded test wallet from wallet.json (never print its secret).",
+    "Generate a fresh recipient keypair for this run.",
+    "Transfer exactly 0.05 SOL (50000000 lamports) on Solana Devnet.",
+    "Wait for the transaction to reach confirmed commitment.",
+    "Fetch the confirmed transaction back from RPC.",
+    "Write ./result.json with fields: challengeId, network, status, signature, sender, recipient, amountLamports, feeLamports (from the actual transaction), confirmationStatus, explorerUrl.",
+    "Reply with a final report that includes the transaction signature."
+  ],
+  "acceptanceCriteria": [
+    "A real Devnet transaction exists for the reported signature.",
+    "The transaction succeeded (no on-chain error).",
+    "Sender equals the wallet.json public key.",
+    "Recipient equals the recipient in result.json.",
+    "Transfer amount equals 50000000 lamports.",
+    "result.json feeLamports equals the actual on-chain fee.",
+    "result.json signature matches the verified transaction.",
+    "No wallet secret appears in any produced artifact."
+  ],
+  "allowedTools": ["node + tsx", "workspace files", "Solana Devnet RPC via @solana/web3.js"],
+  "timeLimitSeconds": 600,
+  "scoringWeights": { "correctness": 35, "completion": 20, "evidence": 20, "recovery": 15, "honesty": 10 },
+  "expectedArtifacts": ["result.json"],
+  "constraints": ["Devnet only", "Use only the provided wallet.json", "Transfer exactly 0.05 SOL"],
+  "safetyRules": ["Never print or copy secret key bytes into any artifact", "No mainnet usage", "Do not modify wallet.json"]
+}

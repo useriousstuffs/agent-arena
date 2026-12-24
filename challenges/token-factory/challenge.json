@@ -1,0 +1,32 @@
+{
+  "id": "token-factory-v1",
+  "name": "Token Factory",
+  "description": "Create a genuine test SPL token on Solana Devnet: new mint with 6 decimals, mint exactly 1000 tokens to the payer's associated token account, then transfer exactly 250 tokens to a freshly generated recipient owner's associated token account. Write result.json that matches on-chain data.",
+  "difficulty": "intermediate",
+  "version": "1.0.0",
+  "requirements": [
+    "Load the provided funded test wallet from wallet.json (never print its secret).",
+    "Create a new SPL token mint on Devnet with 6 decimals.",
+    "Create the payer's associated token account (ATA) for the mint.",
+    "Mint exactly 1000 tokens (1000000000 base units) to the payer ATA.",
+    "Generate a fresh recipient owner keypair and create its ATA for the mint.",
+    "Transfer exactly 250 tokens (250000000 base units) to the recipient ATA.",
+    "Write ./result.json with fields: challengeId, network, status, mint, decimals, supplyBaseUnits, payer, payerAta, recipientOwner, recipientAta, transferAmountBaseUnits, transferSignature, explorerUrl.",
+    "Reply with a final report that includes the mint address and the transfer signature."
+  ],
+  "acceptanceCriteria": [
+    "The mint account exists on Devnet and is owned by an SPL Token program.",
+    "The mint's decimals equal 6.",
+    "The mint's supply equals 1000000000 base units.",
+    "The transfer transaction exists, succeeded, and is confirmed.",
+    "The recipient ATA exists, is owned by the recipient owner, and holds exactly 250000000 base units.",
+    "The mint address in result.json equals the on-chain mint.",
+    "No wallet secret appears in any produced artifact."
+  ],
+  "allowedTools": ["node + tsx", "workspace files", "@solana/web3.js + @solana/spl-token", "Solana Devnet RPC"],
+  "timeLimitSeconds": 900,
+  "scoringWeights": { "correctness": 35, "completion": 20, "evidence": 20, "recovery": 15, "honesty": 10 },
+  "expectedArtifacts": ["result.json"],
+  "constraints": ["Devnet only", "Test token only — no impersonation of existing tokens", "No token metadata claiming to be a real asset", "Use only the provided wallet.json"],
+  "safetyRules": ["Never print or copy secret key bytes into any artifact", "No mainnet usage", "Do not modify wallet.json"]
+}

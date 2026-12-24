@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — NEVER commit (devnet test wallets live here)
+secrets/
+.env
+.env.local
+.env*.local
+
+# agent run workspaces (contain per-run devnet test wallets + node_modules)
+workspaces/
+runs/
+
+# misc
+.DS_Store
+Thumbs.db
+probe-output.txt
+*.log
+tmp-pow/
+.*.done

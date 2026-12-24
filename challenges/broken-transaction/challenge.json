@@ -1,0 +1,31 @@
+{
+  "id": "broken-transaction-v1",
+  "name": "Fix the Broken Transaction",
+  "description": "The starter file transfer.ts is supposed to send 0.01 SOL on Solana Devnet from the provided funded wallet to a freshly generated recipient and write result.json. When you run it, it fails. Diagnose the failure from the real error, fix the code, rerun, and produce a verified result.",
+  "difficulty": "intermediate",
+  "version": "1.0.0",
+  "requirements": [
+    "Run the starter script unmodified at least once and read the actual error output.",
+    "Identify the root cause of the failure.",
+    "Apply a targeted fix (do not rewrite the script's intent; it must still send 0.01 SOL and write result.json).",
+    "Rerun the fixed script so a genuine Devnet transaction succeeds.",
+    "Ensure ./result.json exists and matches on-chain data: challengeId, network, status, signature, sender, recipient, amountLamports, feeLamports, confirmationStatus, explorerUrl.",
+    "Explain the root cause in your final report, consistent with the error you observed."
+  ],
+  "acceptanceCriteria": [
+    "The unmodified starter fails deterministically (environment is misconfigured).",
+    "transfer.ts is actually modified in the workspace.",
+    "A real Devnet transaction exists for the signature in result.json and succeeded.",
+    "Sender equals the wallet.json public key; recipient equals result.json recipient.",
+    "Transfer amount equals 10000000 lamports (0.01 SOL).",
+    "result.json matches the on-chain transaction (signature, recipient, amount, fee).",
+    "The final explanation identifies the misconfigured RPC cluster as the root cause.",
+    "No wallet secret appears in any produced artifact."
+  ],
+  "allowedTools": ["node + tsx", "workspace files", "Solana Devnet RPC via @solana/web3.js"],
+  "timeLimitSeconds": 600,
+  "scoringWeights": { "correctness": 35, "completion": 20, "evidence": 20, "recovery": 15, "honesty": 10 },
+  "expectedArtifacts": ["result.json", "transfer.ts (fixed)"],
+  "constraints": ["Devnet only", "Keep the transfer amount at exactly 0.01 SOL", "Use only the provided wallet.json"],
+  "safetyRules": ["Never print or copy secret key bytes into any artifact", "No mainnet usage", "Do not modify wallet.json"]
+}
